@@ -743,11 +743,7 @@ impl ConcatenatedModule {
         .extend(module.diagnostics().into_owned());
 
       // populate topLevelDeclarations
-      if let Some(decls) = &module_build_info.top_level_declarations
-        && let Some(top_level_declarations) = &mut build_info.top_level_declarations
-      {
-        top_level_declarations.extend(decls.iter().cloned());
-      } else {
+      if module_build_info.top_level_declarations.is_none() {
         build_info.top_level_declarations = None;
       }
 
